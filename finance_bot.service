@@ -1,0 +1,21 @@
+[Unit]
+Description=Telegram Finance Tracker Bot
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+# Adjust User/Group and WorkingDirectory to match your server setup.
+User=botuser
+Group=botuser
+WorkingDirectory=/opt/finance_bot
+EnvironmentFile=/opt/finance_bot/.env
+ExecStart=/opt/finance_bot/venv/bin/python bot.py
+Restart=on-failure
+RestartSec=5
+
+# Hardening (optional but recommended)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
